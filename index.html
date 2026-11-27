@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Історичний квест: Таємниці середньовічного Індостану (7 клас)</title>
+    <style>
+        :root {
+            --primary: #d97706;
+            --primary-dark: #b45309;
+            --secondary: #0f766e;
+            --bg: #fef3c7;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --error: #dc2626;
+            --success: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fde68a 0%, #fed7aa 100%);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: var(--card-bg);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(180, 83, 9, 0.2);
+            overflow: hidden;
+            border: 3px solid #f59e0b;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #b45309, #d97706);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            letter-spacing: 0.5px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #fffbeb;
+            padding: 12px 30px;
+            border-bottom: 2px solid #fde68a;
+            font-weight: bold;
+            color: #92400e;
+            font-size: 0.95rem;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mission-box {
+            background: #fffbeb;
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        input[type="text"], select {
+            padding: 8px 12px;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin: 4px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-hint {
+            background: #0f766e;
+            margin-right: 10px;
+        }
+
+        .btn-hint:hover {
+            background: #115e59;
+        }
+
+        .hint-box {
+            display: none;
+            background: #f0fdfa;
+            border: 1px solid #5eead4;
+            color: #115e59;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.error {
+            background: #fef2f2;
+            color: var(--error);
+            border: 1px solid #fecaca;
+            display: block;
+        }
+
+        .feedback.success {
+            background: #f0fdf4;
+            color: var(--success);
+            border: 1px solid #bbf7d0;
+            display: block;
+        }
+
+        .checkbox-list label {
+            display: block;
+            background: #f9fafb;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .checkbox-list label:hover {
+            border-color: #fbbf24;
+            background: #fffbeb;
+        }
+
+        .checkbox-list input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .quote-card {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #0f766e;
+        }
+
+        .certificate {
+            border: 6px double #d97706;
+            padding: 30px;
+            text-align: center;
+            background: #fffbeb;
+            border-radius: 15px;
+        }
+
+        .certificate h2 {
+            color: #b45309;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .student-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0f766e;
+            margin: 15px 0;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🕌 Таємниці середньовічного Індостану</h1>
+        <div style="font-size: 0.9rem; opacity: 0.9; margin-top: 5px;">Інтерактивний історичний квест • Всесвітня історія, 7 клас</div>
+    </div>
+
+    <div class="status-bar" id="statusBar" style="display: none;">
+        <span id="stageDisplay">Етап: 1 / 5</span>
+        <span id="timerDisplay">⏱️ Час: 20:00</span>
+        <span id="scoreDisplay">⭐ Бали: 0 / 12</span>
+    </div>
+
+    <div class="content">
+        <!-- ЕКРАН 0: ВСТУП -->
+        <div class="screen active" id="screen0">
+            <div class="mission-box">
+                <h3>📜 Вступна місія</h3>
+                <p>Вітаємо, мандрівні літописці! Ви вирушаєте у подорож до середньовічної Індії. На півострові Індостан вирують війни, змінюються правителі та династії, але стародавні традиції, релігії та наукові відкриття залишаються непорушними.</p>
+                <p>Пройдіть <strong>4 випробування</strong> та дайте відповідь на <strong>фінальне запитання</strong> за 20 хвилин, щоб отримати звання <em>Знавця Сходу</em>.</p>
+            </div>
+            <div>
+                <label for="studentName"><strong>Введіть ваше ім'я та прізвище (або назву команди):</strong></label><br>
+                <input type="text" id="studentName" placeholder="Наприклад: Олена Коваленко" style="width: 100%; max-width: 400px; margin-top: 8px;">
+            </div>
+            <button class="btn" onclick="startQuest()">🚀 Розпочати квест</button>
+            <div class="feedback" id="fb0"></div>
+        </div>
+
+        <!-- ЕТАП 1: ХРОНОЛОГІЯ -->
+        <div class="screen" id="screen1">
+            <h2>🗺️ Етап 1. Хронологічний лабіринт</h2>
+            <p>Делійський султанат пережив стрімкий злет і трагічне падіння. Заповніть пропуски у літописному сувої:</p>
+            <div class="mission-box" style="line-height: 2.2;">
+                1. У <input type="text" id="q1_1" placeholder="рік" style="width: 90px;"> році полководець Кутб-уд-дін Айбек заснував Делійський султанат.<br>
+                2. До початку 
+                <select id="q1_2">
+                    <option value="">-- оберіть --</option>
+                    <option value="XII">XII</option>
+                    <option value="XIII">XIII</option>
+                    <option value="XIV">XIV</option>
+                    <option value="XV">XV</option>
+                </select> століття султанат захопив майже весь півострів Індостан.<br>
+                3. Наприкінці XIV ст. на північні землі почали здійснювати грабіжницькі набіги 
+                <select id="q1_3">
+                    <option value="">-- оберіть --</option>
+                    <option value="гуни">гуни</option>
+                    <option value="монголи">монголи</option>
+                    <option value="вікінги">вікінги</option>
+                </select>.<br>
+                4. Остаточного удару султанату в 1398 р. завдав правитель м. Самарканд — 
+                <select id="q1_4">
+                    <option value="">-- оберіть --</option>
+                    <option value="Чингісхан">Чингісхан</option>
+                    <option value="Бабур">Бабур</option>
+                    <option value="Тимур">Тимур (Тамерлан)</option>
+                </select>.
+            </div>
+            <button class="btn btn-hint" onclick="toggleHint('hint1')">💡 Підказка</button>
+            <button class="btn" onclick="checkStage1()">Перевірити сувій ➡️</button>
+            <div class="hint-box" id="hint1">Згадайте: держава постала на початку XIII ст. (1206 р.), а її розгром правителем із Середньої Азії відбувся наприкінці XIV ст.</div>
+            <div class="feedback" id="fb1"></div>
+        </div>
+
+        <!-- ЕТАП 2: КОДЕКС СУСПІЛЬСТВА -->
+        <div class="screen" id="screen2">
+            <h2>⚖️ Етап 2. Кодекс суспільства</h2>
+            <p>В індійському суспільстві кожен знав своє місце від народження. Прочитайте розповідь місцевого жителя та <strong>оберіть ДВІ історичні помилки</strong>, яких він припустився:</p>
+            <div class="quote-card">
+                <em>«У нашому суспільстві люди поділяються на закриті групи — варни і касти. Якщо старанно працювати, можна за життя перейти з нижчої касти у вищу. Найнижчою та найбезправнішою кастою вважаються "недоторкані", які належать до четвертої варни й виконують найбруднішу роботу».</em>
+            </div>
+            <div class="checkbox-list">
+                <label><input type="checkbox" name="q2" value="1"> Суспільство не поділялося на варни і касти.</label>
+                <label><input type="checkbox" name="q2" value="2"> Перейти з однієї касти в іншу за життя було неможливо (належність визначалася народженням).</label>
+                <label><input type="checkbox" name="q2" value="3"> «Недоторкані» не належали до жодної з варн.</label>
+                <label><input type="checkbox" name="q2" value="4"> «Недоторкані» користувалися великою повагою та обіймали високі посади.</label>
+            </div>
+            <button class="btn btn-hint" onclick="toggleHint('hint2')">💡 Підказка</button>
+            <button class="btn" onclick="checkStage2()">Виправити помилки ➡️</button>
+            <div class="hint-box" id="hint2">Уважно перевірте правила переходу між кастами та чи входили «недоторкані» хоча б до однієї з чотирьох варн.</div>
+            <div class="feedback" id="fb2"></div>
+        </div>
+
+        <!-- ЕТАП 3: СКАРБНИЦЯ МУДРЕЦІВ -->
+        <div class="screen" id="screen3">
+            <h2>🔬 Етап 3. Скарбниця індійських мудреців</h2>
+            <p>Ви потрапили до бібліотеки та лікарні середньовічного міста. Оберіть із переліку <strong>4 правильні факти</strong> про науку й культуру середньовічної Індії:</p>
+            <div class="checkbox-list">
+                <label><input type="checkbox" name="q3" value="A"> Використання десяткової системи числення, якою нині користується весь світ.</label>
+                <label><input type="checkbox" name="q3" value="B"> Головною літературною мовою індійців була латина.</label>
+                <label><input type="checkbox" name="q3" value="C"> Лікарі робили складні операції, використовуючи близько 200 хірургічних інструментів.</label>
+                <label><input type="checkbox" name="q3" value="D"> Після мусульманських завоювань поети широко використовували арабську та перську мови.</label>
+                <label><input type="checkbox" name="q3" value="E"> Математики ще не вміли працювати з дробами та обчислювати площі фігур.</label>
+                <label><input type="checkbox" name="q3" value="F"> Санскрит в Індії відігравав таку ж роль, як латинська мова в Європі.</label>
+            </div>
+            <button class="btn btn-hint" onclick="toggleHint('hint3')">💡 Підказка</button>
+            <button class="btn" onclick="checkStage3()">Відкрити скарбницю ➡️</button>
+            <div class="hint-box" id="hint3">Порівняйте мови Європи та Індії (латина vs санскрит), а також згадайте, що індійські математики вміли працювати з дробами та числом π.</div>
+            <div class="feedback" id="fb3"></div>
+        </div>
+
+        <!-- ЕТАП 4: ГОЛОС ВІРИ -->
+        <div class="screen" id="screen4">
+            <h2>🕉️ Етап 4. Голос віри та моралі</h2>
+            <p>Визначте, про які дві релігії йдеться в історичних довідках:</p>
+            <div class="quote-card">
+                <strong>Довідка №1:</strong> «Ця релігія в Середньовіччі відродила свої позиції та стала панівною за кількістю вірян. Її послідовники вірять у переселення душ після смерті залежно від дотримання кастових традицій».<br><br>
+                Відповідь: 
+                <select id="q4_1">
+                    <option value="">-- оберіть релігію --</option>
+                    <option value="буддизм">Буддизм</option>
+                    <option value="індуїзм">Індуїзм</option>
+                    <option value="іслам">Іслам</option>
+                </select>
+            </div>
+            <div class="quote-card">
+                <strong>Довідка №2:</strong> «Ця релігія почала поширюватися в Індії з VII ст. із початком мусульманських завоювань і поступово набувала популярності, тоді як чисельність буддистів зменшувалася».<br><br>
+                Відповідь: 
+                <select id="q4_2">
+                    <option value="">-- оберіть релігію --</option>
+                    <option value="буддизм">Буддизм</option>
+                    <option value="індуїзм">Індуїзм</option>
+                    <option value="іслам">Іслам</option>
+                </select>
+            </div>
+            <button class="btn btn-hint" onclick="toggleHint('hint4')">💡 Підказка</button>
+            <button class="btn" onclick="checkStage4()">До фінального випробування ➡️</button>
+            <div class="hint-box" id="hint4">Перша релігія тісно пов'язана з системою каст і реінкарнацією, а другу принесли завойовники з мусульманського світу.</div>
+            <div class="feedback" id="fb4"></div>
+        </div>
+
+        <!-- ЕТАП 5: ФІНАЛЬНЕ ЗАПИТАННЯ -->
+        <div class="screen" id="screen5">
+            <h2>🏆 Фінальне випробування</h2>
+            <div class="mission-box">
+                <p><strong>Головне запитання мандрівника:</strong></p>
+                <p>Чому, попри постійні війни, зміну династій та розпад Делійського султанату на десятки держав, повсякденне життя більшості населення Індії залишалося майже незмінним?</p>
+            </div>
+            <div class="checkbox-list">
+                <label><input type="radio" name="q5" value="wrong1"> Тому що в Індії ніколи не було воєн і чужоземних завоювань.</label>
+                <label><input type="radio" name="q5" value="correct"> Тому що суспільство жило за непорушними традиціями (поділ на варни і касти) та релігійними уявленнями про переселення душ.</label>
+                <label><input type="radio" name="q5" value="wrong2"> Тому що завойовники повністю знищили всі місцеві звичаї та запровадили європейські закони.</label>
+            </div>
+            <button class="btn" onclick="checkFinal()">Завершити квест і отримати нагороду 🎓</button>
+            <div class="feedback" id="fb5"></div>
+        </div>
+
+        <!-- ФІНАЛЬНИЙ ЕКРАН: СЕРТИФІКАТ -->
+        <div class="screen" id="screenEnd">
+            <div class="certificate">
+                <div style="font-size: 3rem;">🏅</div>
+                <h2>СЕРТИФІКАТ ЗНАВЦЯ СХОДУ</h2>
+                <p>Цим засвідчується, що</p>
+                <div class="student-title" id="certName">Учень / Учениця</div>
+                <p>успішно пройшов(ла) історичний квест<br><strong>«Таємниці середньовічного Індостану»</strong></p>
+                <p style="font-size: 1.2rem; margin-top: 20px;">
+                    Результат: <strong id="finalScore">12</strong> з <strong>12 балів</strong><br>
+                    Витрачений час: <strong id="finalTime">00:00</strong>
+                </p>
+                <button class="btn" onclick="location.reload()">🔄 Пройти ще раз</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    let timeLeft = 20 * 60; // 20 хвилин у секундах
+    let timerInterval;
+    let studentName = "";
+
+    // Спроби для нарахування балів
+    let attempts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+
+    function startQuest() {
+        const nameInput = document.getElementById('studentName').value.trim();
+        if (!nameInput) {
+            showFeedback('fb0', 'Будь ласка, введіть своє ім’я перед початком!', 'error');
+            return;
+        }
+        studentName = nameInput;
+        document.getElementById('statusBar').style.display = 'flex';
+        showScreen('screen1', 1);
+        startTimer();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timerDisplay').innerText = 
+                `⏱️ Час: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Час вийшов! Переходимо до підсумків.");
+                finishQuest();
+            }
+        }, 1000);
+    }
+
+    function showScreen(screenId, stageNum) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        if (stageNum) {
+            document.getElementById('stageDisplay').innerText = `Етап: ${stageNum} / 5`;
+        }
+    }
+
+    function toggleHint(hintId) {
+        const hint = document.getElementById(hintId);
+        hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function showFeedback(id, msg, type) {
+        const fb = document.getElementById(id);
+        fb.innerText = msg;
+        fb.className = 'feedback ' + type;
+    }
+
+    function addScore(points, stage) {
+        // Якщо пройшли з першої спроби — повний бал, якщо ні — на 1 бал менше (мінімум 1)
+        let earned = attempts[stage] === 0 ? points : Math.max(1, points - 1);
+        score += earned;
+        document.getElementById('scoreDisplay').innerText = `⭐ Бали: ${score} / 12`;
+    }
+
+    // Перевірка Етапу 1 (макс 3 бали)
+    function checkStage1() {
+        const a1 = document.getElementById('q1_1').value.trim();
+        const a2 = document.getElementById('q1_2').value;
+        const a3 = document.getElementById('q1_3').value;
+        const a4 = document.getElementById('q1_4').value;
+
+        if (a1 === '1206' && a2 === 'XIV' && a3 === 'монголи' && a4 === 'Тимур') {
+            addScore(3, 1);
+            showScreen('screen2', 2);
+        } else {
+            attempts[1]++;
+            showFeedback('fb1', '❌ У сувої є помилки. Перевірте рік заснування (1206) та правильні варіанти зі списку.', 'error');
+        }
+    }
+
+    // Перевірка Етапу 2 (макс 2 бали)
+    function checkStage2() {
+        const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value);
+        if (checked.length === 2 && checked.includes('2') && checked.includes('3')) {
+            addScore(2, 2);
+            showScreen('screen3', 3);
+        } else {
+            attempts[2]++;
+            showFeedback('fb2', '❌ Потрібно обрати рівно ДВА твердження, які спростовують помилки у тексті.', 'error');
+        }
+    }
+
+    // Перевірка Етапу 3 (макс 3 бали)
+    function checkStage3() {
+        const checked = Array.from(document.querySelectorAll('input[name="q3"]:checked')).map(el => el.value);
+        const correct = ['A', 'C', 'D', 'F'];
+        const isCorrect = checked.length === 4 && correct.every(val => checked.includes(val));
+
+        if (isCorrect) {
+            addScore(3, 3);
+            showScreen('screen4', 4);
+        } else {
+            attempts[3]++;
+            showFeedback('fb3', '❌ Не зовсім так. Оберіть рівно 4 правильні факти (зверніть увагу на мови та медицину).', 'error');
+        }
+    }
+
+    // Перевірка Етапу 4 (макс 2 бали)
+    function checkStage4() {
+        const r1 = document.getElementById('q4_1').value;
+        const r2 = document.getElementById('q4_2').value;
+
+        if (r1 === 'індуїзм' && r2 === 'іслам') {
+            addScore(2, 4);
+            showScreen('screen5', 5);
+        } else {
+            attempts[4]++;
+            showFeedback('fb4', '❌ Помилка у визначенні релігій. Скористайтеся підказкою!', 'error');
+        }
+    }
+
+    // Перевірка Фіналу (макс 2 бали)
+    function checkFinal() {
+        const selected = document.querySelector('input[name="q5"]:checked');
+        if (!selected) {
+            showFeedback('fb5', 'Оберіть один із варіантів відповіді!', 'error');
+            return;
+        }
+        if (selected.value === 'correct') {
+            addScore(2, 5);
+            finishQuest();
+        } else {
+            attempts[5]++;
+            showFeedback('fb5', '❌ Подумайте ще: що саме тримало індійське суспільство в незмінному стані століттями?', 'error');
+        }
+    }
+
+    function finishQuest() {
+        clearInterval(timerInterval);
+        document.getElementById('statusBar').style.display = 'none';
+        document.getElementById('certName').innerText = studentName;
+        document.getElementById('finalScore').innerText = score;
+
+        let spent = (20 * 60) - timeLeft;
+        let mins = Math.floor(spent / 60);
+        let secs = spent % 60;
+        document.getElementById('finalTime').innerText = 
+            `${mins < 10 ? '0' : ''}${mins} хв ${secs < 10 ? '0' : ''}${secs} сек`;
+
+        showScreen('screenEnd');
+    }
+</script>
+
+</body>
+</html>
